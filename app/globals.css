@@ -1,0 +1,326 @@
+:root {
+  color-scheme: light dark;
+  font-family: 'Cinzel', 'Spectral', serif;
+  background: radial-gradient(circle at top, #20141e 0%, #0f0b14 40%, #040308 100%);
+  color: #f9f5ff;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(67, 18, 52, 0.7), rgba(10, 8, 22, 0.95)),
+    url('https://images.unsplash.com/photo-1504199367641-4070e1fd4ca3?auto=format&fit=crop&w=1600&q=80')
+      center/cover fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+main.arena {
+  position: relative;
+  width: min(1100px, 95vw);
+  background: rgba(17, 11, 28, 0.85);
+  border: 1px solid rgba(255, 214, 143, 0.35);
+  border-radius: 24px;
+  padding: 32px 36px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+main .veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 198, 92, 0.14), transparent),
+    radial-gradient(circle at 80% 30%, rgba(116, 196, 255, 0.16), transparent);
+  pointer-events: none;
+}
+
+.scoreboard {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  position: relative;
+  z-index: 2;
+}
+
+.champion-card,
+.foe-card {
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(23, 18, 40, 0.65);
+  backdrop-filter: blur(12px);
+  transition: transform 0.4s ease;
+}
+
+.champion-card:hover,
+.foe-card:hover {
+  transform: translateY(-4px);
+}
+
+.champion-card h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+}
+
+.champion-card p,
+.foe-card p {
+  margin: 6px 0 14px;
+  font-size: 0.95rem;
+  color: rgba(233, 224, 255, 0.76);
+}
+
+.bars {
+  display: grid;
+  gap: 14px;
+}
+
+.bar {
+  position: relative;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.bar span {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, #ffcf6f, #ff9b44);
+  transition: width 0.4s ease;
+}
+
+.bar.mana span {
+  background: linear-gradient(90deg, #63c3ff, #2979ff);
+}
+
+.bar.shield span {
+  background: linear-gradient(90deg, #9c7fff, #5c48e0);
+}
+
+.bar.enemy span {
+  background: linear-gradient(90deg, #ff6b88, #ff3456);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 238, 214, 0.9);
+}
+
+label small {
+  font-size: 0.75rem;
+  color: rgba(200, 200, 219, 0.7);
+  margin-top: 4px;
+}
+
+.foe-card header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.foe-stats {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.portrait {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spell-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 32px 0 26px;
+  position: relative;
+  z-index: 2;
+}
+
+.spell {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 16px;
+  background: rgba(18, 12, 30, 0.8);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spell strong {
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+.spell span {
+  font-size: 0.9rem;
+  color: rgba(214, 204, 244, 0.85);
+}
+
+.spell small {
+  font-size: 0.75rem;
+  color: rgba(151, 206, 255, 0.82);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spell:hover {
+  border-color: rgba(255, 187, 68, 0.7);
+  box-shadow: 0 8px 20px rgba(255, 136, 56, 0.25);
+}
+
+.spell.disabled,
+.spell:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.arcane-feed {
+  position: relative;
+  z-index: 2;
+  background: rgba(13, 9, 24, 0.85);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.ghost-echo {
+  text-align: center;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(50, 20, 68, 0.65);
+  letter-spacing: 0.05em;
+}
+
+.ghost-echo.player span {
+  color: #ffbf5e;
+}
+
+.ghost-echo.enemy span {
+  color: #ff6f8f;
+}
+
+.arcane-feed .log {
+  max-height: 160px;
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arcane-feed .log p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.35rem;
+  color: rgba(226, 219, 255, 0.82);
+}
+
+.ending {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(12px);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  padding: 52px;
+  text-align: center;
+  z-index: 5;
+}
+
+.ending h2 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+}
+
+.ending.victory {
+  background: rgba(255, 198, 92, 0.18);
+}
+
+.ending.defeat {
+  background: rgba(122, 38, 66, 0.32);
+}
+
+.ending p {
+  max-width: 480px;
+  color: rgba(241, 235, 255, 0.88);
+}
+
+.ending button {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(30, 14, 44, 0.9);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ending button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(255, 193, 86, 0.4);
+}
+
+@media (max-width: 768px) {
+  main.arena {
+    padding: 22px;
+  }
+
+  .foe-stats {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .portrait {
+    width: 88px;
+    height: 88px;
+  }
+}
